@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relações Matemáticas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>🎮 Relações Matemáticas</h1>
+    <p>Escolha um tipo de relação para jogar e aprender!</p>
+
+    <div class="menu">
+      <label for="dificuldade">Nível de dificuldade:</label>
+      <select id="dificuldade">
+        <option value="facil">Fácil</option>
+        <option value="medio">Médio</option>
+        <option value="dificil">Difícil</option>
+      </select>
+
+      <button onclick="iniciarJogo('reflexiva')">🪞 Jogo da Reflexão</button>
+      <button onclick="iniciarJogo('simetrica')">🤝 Relação Simétrica</button>
+      <button onclick="iniciarJogo('transitiva')">📦 Missão Transitiva</button>
+      <button onclick="iniciarJogo('equivalencia')">👑 Reino das Equivalências</button>
+    </div>
+
+    <div id="jogo-container"></div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/addons/p5.sound.min.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>
