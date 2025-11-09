@@ -145,7 +145,7 @@ function draw() {
     if (modo === "reflexiva") dicaTexto = "Procure pares onde ambos elementos são iguais: (a,a)";
     else if (modo === "simetrica") dicaTexto = "Se existe (a,b), deve existir (b,a) também";
     else if (modo === "transitiva") dicaTexto = "Complete a cadeia: se (a,b) e (b,c), então (a,c)";
-    else if (modo === "equivalencia") dicaTexto = "Agrupe elementos que têm o mesmo resultado";
+    else if (modo === "equivalencia") dicaTexto = "Calcule o resultado das operações e agrupe as que dão o mesmo número!";
     
     drawShadowText(dicaTexto, width/2, height/2 - 20, 16, color(255));
     drawShadowText("👆 Clique novamente no botão para fechar", width/2, height/2 + 20, 14, color(200));
@@ -303,14 +303,14 @@ function gerarParesTransitivos() {
 
 function gerarParesEquivalencia() {
   let opcoes = [
-    [{ txt: "1 ~ 4", certo: true }, { txt: "2 ~ 5", certo: true }, { txt: "3 ~ 6", certo: true }, { txt: "4 ~ 1", certo: true }, { txt: "1 ~ 2", certo: false }, { txt: "4 ~ 5", certo: false }, { txt: "2 ~ 3", certo: false }, { txt: "5 ~ 6", certo: false }, { txt: "6 ~ 4", certo: false }, { txt: "3 ~ 1", certo: false }],
-    [{ txt: "Classes: {🐶,🐱,🦊}, {🍎,🍌,🍊}, {⭐,🌙,☀️}", certo: false }, { txt: "🐶 ~ 🐱", certo: true }, { txt: "🍎 ~ 🍌", certo: true }, { txt: "⭐ ~ 🌙", certo: true }, { txt: "🦊 ~ 🐶", certo: true }, { txt: "🍊 ~ 🍎", certo: true }, { txt: "🐶 ~ 🍎", certo: false }, { txt: "🐱 ~ 🍌", certo: false }, { txt: "🦊 ~ ⭐", certo: false }, { txt: "🍊 ~ 🌙", certo: false }],
-    [{ txt: "Mod 7: {0,7,14}, {1,8,15}, {2,9,16}, {3,10,17}", certo: false }, { txt: "0 ~ 7", certo: true }, { txt: "1 ~ 8", certo: true }, { txt: "2 ~ 9", certo: true }, { txt: "14 ~ 0", certo: true }, { txt: "15 ~ 1", certo: true }, { txt: "0 ~ 1", certo: false }, { txt: "7 ~ 8", certo: false }, { txt: "14 ~ 15", certo: false }, { txt: "2 ~ 3", certo: false }],
-    [{ txt: "Congruência: a≡b (mod n)", certo: false }, { txt: "3 ≡ 8 (mod 5)", certo: true }, { txt: "7 ≡ 2 (mod 5)", certo: true }, { txt: "10 ≡ 0 (mod 5)", certo: true }, { txt: "15 ≡ 5 (mod 5)", certo: true }, { txt: "3 ≡ 7 (mod 5)", certo: false }, { txt: "8 ≡ 2 (mod 5)", certo: false }, { txt: "10 ≡ 15 (mod 5)", certo: true }, { txt: "3 ≡ 2 (mod 5)", certo: false }, { txt: "7 ≡ 8 (mod 5)", certo: false }],
-    [{ txt: "Matrizes: A~B se det(A)=det(B)", certo: false }, { txt: "det=0 ~ det=0", certo: true }, { txt: "det=1 ~ det=1", certo: true }, { txt: "det=-1 ~ det=-1", certo: true }, { txt: "det=2 ~ det=2", certo: true }, { txt: "det=0 ~ det=1", certo: false }, { txt: "det=1 ~ det=-1", certo: false }, { txt: "det=2 ~ det=0", certo: false }, { txt: "det=-1 ~ det=2", certo: false }, { txt: "singular ~ invertível", certo: false }],
-    [{ txt: "Resultado=2: {1+1,3-1,4÷2}", certo: false }, { txt: "1+1 ~ 3-1", certo: true }, { txt: "3-1 ~ 4÷2", certo: true }, { txt: "1+1 ~ 4÷2", certo: true }, { txt: "2+2 ~ 1+3", certo: true }, { txt: "1+1 ~ 2+2", certo: false }, { txt: "3-1 ~ 1+3", certo: false }, { txt: "4÷2 ~ 2+2", certo: false }, { txt: "1+1 ~ 5-2", certo: false }],
-    [{ txt: "Resultado=4: {2+2,8÷2,2²}", certo: false }, { txt: "2+2 ~ 8÷2", certo: true }, { txt: "8÷2 ~ 2²", certo: true }, { txt: "2+2 ~ 2²", certo: true }, { txt: "1+3 ~ 5-1", certo: true }, { txt: "2+2 ~ 1+3", certo: false }, { txt: "8÷2 ~ 5-1", certo: false }, { txt: "2² ~ 1+3", certo: false }, { txt: "2+2 ~ 3+3", certo: false }],
-    [{ txt: "Resultado=9: {3²,18÷2,10-1}", certo: false }, { txt: "3² ~ 18÷2", certo: true }, { txt: "18÷2 ~ 10-1", certo: true }, { txt: "3² ~ 10-1", certo: true }, { txt: "4+5 ~ 3×3", certo: true }, { txt: "3² ~ 4+5", certo: false }, { txt: "18÷2 ~ 3×3", certo: false }, { txt: "10-1 ~ 4+5", certo: false }, { txt: "3² ~ 2³", certo: false }]
+    [{ txt: "1+1 ~ 4÷2", certo: true }, { txt: "1+2 ~ 6÷2", certo: true }, { txt: "4÷2 ~ 1+1", certo: true }, { txt: "6÷2 ~ 1+2", certo: true }, { txt: "2×1 ~ 8÷4", certo: true }, { txt: "1+1 ~ 1+2", certo: false }, { txt: "4÷2 ~ 6÷2", certo: false }, { txt: "1+1 ~ 6÷2", certo: false }, { txt: "4÷2 ~ 1+2", certo: false }, { txt: "2×1 ~ 1+2", certo: false }],
+    [{ txt: "🐶 ~ 🐱", certo: true }, { txt: "🍎 ~ 🍌", certo: true }, { txt: "⭐ ~ 🌙", certo: true }, { txt: "🦊 ~ 🐶", certo: true }, { txt: "🍊 ~ 🍎", certo: true }, { txt: "☀️ ~ ⭐", certo: true }, { txt: "🐶 ~ 🍎", certo: false }, { txt: "🐱 ~ 🍌", certo: false }, { txt: "🦊 ~ ⭐", certo: false }, { txt: "🍊 ~ 🌙", certo: false }],
+    [{ txt: "0 ~ 7", certo: true }, { txt: "1 ~ 8", certo: true }, { txt: "2 ~ 9", certo: true }, { txt: "14 ~ 0", certo: true }, { txt: "15 ~ 1", certo: true }, { txt: "16 ~ 2", certo: true }, { txt: "0 ~ 1", certo: false }, { txt: "7 ~ 8", certo: false }, { txt: "14 ~ 15", certo: false }, { txt: "2 ~ 3", certo: false }],
+    [{ txt: "3 ≡ 8 (mod 5)", certo: true }, { txt: "7 ≡ 2 (mod 5)", certo: true }, { txt: "10 ≡ 0 (mod 5)", certo: true }, { txt: "15 ≡ 5 (mod 5)", certo: true }, { txt: "12 ≡ 7 (mod 5)", certo: true }, { txt: "3 ≡ 7 (mod 5)", certo: false }, { txt: "8 ≡ 2 (mod 5)", certo: false }, { txt: "10 ≡ 15 (mod 5)", certo: true }, { txt: "3 ≡ 2 (mod 5)", certo: false }, { txt: "7 ≡ 8 (mod 5)", certo: false }],
+    [{ txt: "det=0 ~ det=0", certo: true }, { txt: "det=1 ~ det=1", certo: true }, { txt: "det=-1 ~ det=-1", certo: true }, { txt: "det=2 ~ det=2", certo: true }, { txt: "det=3 ~ det=3", certo: true }, { txt: "det=0 ~ det=1", certo: false }, { txt: "det=1 ~ det=-1", certo: false }, { txt: "det=2 ~ det=0", certo: false }, { txt: "det=-1 ~ det=2", certo: false }, { txt: "det=3 ~ det=1", certo: false }],
+    [{ txt: "1+1 ~ 3-1", certo: true }, { txt: "3-1 ~ 4÷2", certo: true }, { txt: "1+1 ~ 4÷2", certo: true }, { txt: "2+2 ~ 1+3", certo: true }, { txt: "5-1 ~ 2×2", certo: true }, { txt: "1+1 ~ 2+2", certo: false }, { txt: "3-1 ~ 1+3", certo: false }, { txt: "4÷2 ~ 2+2", certo: false }, { txt: "1+1 ~ 5-2", certo: false }],
+    [{ txt: "2+2 ~ 8÷2", certo: true }, { txt: "8÷2 ~ 2²", certo: true }, { txt: "2+2 ~ 2²", certo: true }, { txt: "1+3 ~ 5-1", certo: true }, { txt: "12÷3 ~ 2×2", certo: true }, { txt: "2+2 ~ 1+3", certo: false }, { txt: "8÷2 ~ 5-1", certo: false }, { txt: "2² ~ 1+3", certo: false }, { txt: "2+2 ~ 3+3", certo: false }],
+    [{ txt: "3² ~ 18÷2", certo: true }, { txt: "18÷2 ~ 10-1", certo: true }, { txt: "3² ~ 10-1", certo: true }, { txt: "4+5 ~ 3×3", certo: true }, { txt: "27÷3 ~ 8+1", certo: true }, { txt: "3² ~ 4+5", certo: false }, { txt: "18÷2 ~ 3×3", certo: false }, { txt: "10-1 ~ 4+5", certo: false }, { txt: "3² ~ 2³", certo: false }]
   ];
   pares = shuffle(opcoes[Math.min(nivel - 1, opcoes.length - 1)]);
 }
@@ -442,14 +442,18 @@ function tutorialEquivalencia() {
   fill(0, 0, 0, 200);
   rect(0, 0, width, height);
   
-  drawShadowText("🎓 TUTORIAL: RELAÇÃO DE EQUIVALÊNCIA", width/2, 80, 24, color(255, 215, 0));
-  drawShadowText("Elementos do mesmo grupo são equivalentes.", width/2, 120, 16, color(255));
-  drawShadowText("Exemplo: {1,4}, {2,5}, {3,6}", width/2, 140, 16, color(255));
+  drawShadowText("🎓 TUTORIAL: RELAÇÃO DE EQUIVALÊNCIA", width/2, 60, 24, color(255, 215, 0));
+  drawShadowText("Elementos são equivalentes quando têm algo em comum.", width/2, 100, 16, color(255));
+  drawShadowText("Exemplo: Operações com o MESMO RESULTADO", width/2, 120, 16, color(255, 255, 100));
   
-  drawShadowText("✅ CORRETO: 1~4, 2~5, 4~1", width/2, 180, 16, color(100, 255, 100));
-  drawShadowText("❌ ERRADO: 1~2 (grupos diferentes)", width/2, 200, 16, color(255, 100, 100));
+  drawShadowText("Grupo A (resultado = 2): 1+1, 4÷2", width/2, 150, 14, color(150, 255, 150));
+  drawShadowText("Grupo B (resultado = 3): 1+2, 6÷2", width/2, 170, 14, color(150, 255, 150));
   
-  drawShadowText("👆 Clique para começar!", width/2, 250, 18, color(255, 255, 100));
+  drawShadowText("✅ CORRETO: 1+1 ~ 4÷2 (ambos = 2)", width/2, 200, 14, color(100, 255, 100));
+  drawShadowText("✅ CORRETO: 1+2 ~ 6÷2 (ambos = 3)", width/2, 220, 14, color(100, 255, 100));
+  drawShadowText("❌ ERRADO: 1+1 ~ 1+2 (2 ≠ 3)", width/2, 240, 14, color(255, 100, 100));
+  
+  drawShadowText("👆 Clique para começar!", width/2, 280, 18, color(255, 255, 100));
 }
 
 
